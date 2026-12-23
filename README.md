@@ -125,10 +125,13 @@ To repeat the same demonstration from seed data, stop and start the stack.
 
 ## Evidence and scope
 
-The local Python application has been tested. A successful Docker/GitHub
-Actions run and the resulting Grafana/Prometheus/Loki screenshots must be
-confirmed after publishing the repository. No run or screenshot is claimed
-before it exists.
+The local Python application and complete Docker stack have been verified.
+[GitHub Actions run #1](https://github.com/hammam0a0n-hash/esof401-budget-desk/actions/runs/51389984230)
+completed successfully on 23 December 2026: all seven tests, image build, stack
+startup, generated traffic, live Prometheus/Loki checks, Grafana dashboard,
+real browser screenshots, evidence artifact upload, and cleanup passed.
+The run's `esof401-evidence` artifact contains the screenshots and raw logs.
+The temporary runner is stopped at the end of the job; this is not an always-on hosted service.
 
 AI assistance was used to draft and review the implementation, configuration,
 test scripts and documentation. The student should run and understand each
