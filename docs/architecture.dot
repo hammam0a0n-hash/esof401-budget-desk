@@ -1,0 +1,25 @@
+digraph arch {
+  graph [rankdir=TB, bgcolor="white", dpi=160, pad=.12, nodesep=.35, ranksep=.38, fontname="Arial", fontsize=12];
+  node [shape=box, style="rounded,filled", color="#64839a", fillcolor="#eff5f9", fontname="Arial", fontsize=11, margin=".15,.10"];
+  edge [color="#506779", fontname="Arial", fontsize=9, arrowsize=.75];
+  developer [label="Student / GitHub public repository"];
+  ci [label="GitHub Actions\nCompile → test → build → deploy"];
+  client [label="Browser / traffic.py"];
+  subgraph cluster_lab {
+    label="Docker Compose — isolated local network";
+    color="#64839a"; style="rounded"; fontname="Arial";
+    app [label="Budget Desk\nPython + HTTP API\nPort 8080",fillcolor="#dceee7",color="#5b8b75"];
+    prom [label="Prometheus\nPort 9090"];
+    loki [label="Loki\nPort 3100"];
+    graf [label="Grafana\nPort 3000"];
+    {rank=same;prom;loki;}
+    app -> prom [label="metrics / scrape",dir=back];
+    app -> loki [label="JSON logs / push"];
+    prom -> graf [label="PromQL"];
+    loki -> graf [label="LogQL"];
+  }
+  developer -> ci [label="push"];
+  ci -> app [label="image + config"];
+  client -> app [label="HTTP requests"];
+  client -> graf [label="inspect",style=dashed];
+}

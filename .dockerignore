@@ -1,0 +1,10 @@
+.git
+.github
+.env
+__pycache__
+tests
+scripts
+monitoring
+logging
+docs
+evidence

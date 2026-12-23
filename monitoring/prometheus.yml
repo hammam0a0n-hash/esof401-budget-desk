@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 3s
+scrape_configs:
+  - job_name: budget-desk
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8080"]
